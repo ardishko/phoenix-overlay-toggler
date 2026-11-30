@@ -21,6 +21,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
+name = "phoenix-overlay-toggler"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "memchr",
+ "serde_json",
+]
+
+[[package]]
 name = "proc-macro2"
 version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -78,15 +87,6 @@ dependencies = [
  "serde",
  "serde_core",
  "zmij",
-]
-
-[[package]]
-name = "phoenix-overlay-toggler"
-version = "0.1.0"
-dependencies = [
- "libc",
- "memchr",
- "serde_json",
 ]
 
 [[package]]

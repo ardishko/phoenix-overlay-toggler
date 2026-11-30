@@ -15,30 +15,16 @@ use memchr::memmem;
 use serde_json::{Value, json};
 
 const USAGE: &str = "\
-Lock, unlock or toggle the in-game overlay through the client's local RPC.
+Lock, unlock or toggle the Phoenix in-game overlay.
 
 usage: phoenix-overlay-toggler lock|unlock|toggle|watch [GAME_PID]
        phoenix-overlay-toggler serve
 
-For compositors without global shortcuts: bind these to keys instead.
-Without GAME_PID, the PID the overlay last opened for is read from the log.
+  lock, unlock, toggle  bind these to keys
+  watch                 print overlay events, for troubleshooting
+  serve                 keep the client connection open, for a service manager
 
-The client lets an application open a few RPC connections at once, then one
-every 30 seconds, so a connection per keypress soon queues up. The first
-command therefore stays in the background with its connection open, and later
-ones go through it. It exits when the client closes the connection.
-
-serve is that background part as a service: it runs in the foreground,
-connects whenever the client runs, and meanwhile answers commands with an
-error instead of starting a connection of their own.
-
-toggle asks the client for the overlay's current state (OVERLAY_UPDATE), so
-closing the overlay with Esc or a click doesn't put it out of step. If the
-client sends no state, it falls back to the last state this command set.
-watch prints every overlay event the client sends, for troubleshooting.
-
-The local RPC handshake needs an application ID; a default one is built in,
-SUNBIRD_RPC_CLIENT_ID overrides it. An application ID is public, not a secret.
+Without GAME_PID, it uses the game the overlay last opened for.
 ";
 
 const DEFAULT_CLIENT_ID: &str = "1576665770111410370";
