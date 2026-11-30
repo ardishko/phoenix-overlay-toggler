@@ -1,0 +1,25 @@
+# sunbird-overlay-lock
+
+Lock, unlock or toggle the Phoenix in-game overlay from a key binding, for compositors without a global-shortcuts portal. It talks to the client's local RPC socket.
+
+```sh
+sunbird-overlay-lock unlock   # or: lock, toggle, watch [GAME_PID]
+sunbird-overlay-lock serve    # the background part as a service (see below)
+```
+
+Without a PID it targets the game the overlay last opened for, read from the client's log. The client accepts only a few new RPC connections per application at once, then one every 30 seconds, so the first command keeps its connection open in a background process and later ones go through it; it exits when the client does. `serve` runs that background part in the foreground for a service manager instead: it connects whenever the client runs, and meanwhile answers commands with an error. `sunbird-overlay-lock` with no arguments prints the full usage.
+
+## Install
+
+[sunbird-nix](https://github.com/ardishko/sunbird-nix) ships it with the `sunbird` package, and `programs.sunbird.overlayLock.enable` runs `serve` as a user service.
+
+Releases carry a static x86_64 Linux binary with no runtime dependencies, so it needs no build. To build from source instead:
+
+```sh
+nix build .          # or .#static for the release build
+cargo build --release
+```
+
+## Releases
+
+`.github/workflows/build.yml` builds and tests every push. On the default branch, when the version in `Cargo.toml` has no release yet, it publishes `v<version>` with the static binary and its SHA-256. To release, bump the version and push.
