@@ -11,9 +11,9 @@ Without a PID it targets the game the overlay last opened for, read from the cli
 
 ## Install
 
-[sunbird-nix](https://github.com/ardishko/sunbird-nix) ships it with the `sunbird` package, and `programs.sunbird.overlayLock.enable` runs `serve` as a user service.
+For NixOS: With [sunbird-nix](https://github.com/ardishko/sunbird-nix), set `programs.sunbird.overlayLock.enable = true`: it installs the command and runs `serve` as a user service.
 
-Releases carry a static x86_64 Linux binary with no runtime dependencies, so it needs no build. To build from source instead:
+Releases carry a static x86_64 Linux binary with no runtime dependencies, so it needs no local building. To build from source instead:
 
 ```sh
 nix build .          # or .#static for the release build
