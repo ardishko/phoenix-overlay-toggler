@@ -1,6 +1,6 @@
 [package]
 name = "phoenix-overlay-toggler"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Lock, unlock or toggle the in-game overlay through the client's local RPC"
 publish = false
