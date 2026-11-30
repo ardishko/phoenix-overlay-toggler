@@ -1,13 +1,13 @@
-# sunbird-overlay-lock
+# phoenix-overlay-toggler
 
 Lock, unlock or toggle the Phoenix in-game overlay from a key binding, for compositors without a global-shortcuts portal. It talks to the client's local RPC socket.
 
 ```sh
-sunbird-overlay-lock unlock   # or: lock, toggle, watch [GAME_PID]
-sunbird-overlay-lock serve    # the background part as a service (see below)
+phoenix-overlay-toggler unlock   # or: lock, toggle, watch [GAME_PID]
+phoenix-overlay-toggler serve    # the background part as a service (see below)
 ```
 
-Without a PID it targets the game the overlay last opened for, read from the client's log. The client accepts only a few new RPC connections per application at once, then one every 30 seconds, so the first command keeps its connection open in a background process and later ones go through it; it exits when the client does. `serve` runs that background part in the foreground for a service manager instead: it connects whenever the client runs, and meanwhile answers commands with an error. `sunbird-overlay-lock` with no arguments prints the full usage.
+Without a PID it targets the game the overlay last opened for, read from the client's log. The client accepts only a few new RPC connections per application at once, then one every 30 seconds, so the first command keeps its connection open in a background process and later ones go through it; it exits when the client does. `serve` runs that background part in the foreground for a service manager instead: it connects whenever the client runs, and meanwhile answers commands with an error. `phoenix-overlay-toggler` with no arguments prints the full usage.
 
 ## Install
 

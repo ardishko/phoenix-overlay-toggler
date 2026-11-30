@@ -33,9 +33,9 @@ jobs:
           nix build --print-build-logs .#default .#static
           static=$(nix build --print-out-paths .#static)
           mkdir dist
-          install -m755 "$static/bin/sunbird-overlay-lock" dist/sunbird-overlay-lock-x86_64-linux
+          install -m755 "$static/bin/phoenix-overlay-toggler" dist/phoenix-overlay-toggler-x86_64-linux
           cd dist
-          sha256sum sunbird-overlay-lock-x86_64-linux >sunbird-overlay-lock-x86_64-linux.sha256
+          sha256sum phoenix-overlay-toggler-x86_64-linux >phoenix-overlay-toggler-x86_64-linux.sha256
 
       - name: Release
         if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch

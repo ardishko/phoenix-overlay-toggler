@@ -17,8 +17,8 @@ use serde_json::{Value, json};
 const USAGE: &str = "\
 Lock, unlock or toggle the in-game overlay through the client's local RPC.
 
-usage: sunbird-overlay-lock lock|unlock|toggle|watch [GAME_PID]
-       sunbird-overlay-lock serve
+usage: phoenix-overlay-toggler lock|unlock|toggle|watch [GAME_PID]
+       phoenix-overlay-toggler serve
 
 For compositors without global shortcuts: bind these to keys instead.
 Without GAME_PID, the PID the overlay last opened for is read from the log.
@@ -105,12 +105,12 @@ fn runtime_dir() -> PathBuf {
 
 /// The background process listens here,
 fn control_socket() -> PathBuf {
-    runtime_dir().join("sunbird-overlay-lock.sock")
+    runtime_dir().join("phoenix-overlay-toggler.sock")
 }
 
 /// and holds a lock on this while it runs.
 fn control_lock() -> PathBuf {
-    runtime_dir().join("sunbird-overlay-lock.lock")
+    runtime_dir().join("phoenix-overlay-toggler.lock")
 }
 
 /// The client's log, followed for the game the overlay is for. After the first

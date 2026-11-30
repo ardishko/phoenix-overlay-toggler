@@ -81,7 +81,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "sunbird-overlay-lock"
+name = "phoenix-overlay-toggler"
 version = "0.1.0"
 dependencies = [
  "libc",

@@ -4,7 +4,7 @@
 }:
 
 rustPlatform.buildRustPackage {
-  pname = "sunbird-overlay-lock";
+  pname = "phoenix-overlay-toggler";
   inherit ((lib.importTOML ./Cargo.toml).package) version;
 
   src = lib.fileset.toSource {
@@ -21,6 +21,6 @@ rustPlatform.buildRustPackage {
   meta = {
     description = "Lock, unlock or toggle the Phoenix in-game overlay from a key binding";
     platforms = lib.platforms.linux;
-    mainProgram = "sunbird-overlay-lock";
+    mainProgram = "phoenix-overlay-toggler";
   };
 }
